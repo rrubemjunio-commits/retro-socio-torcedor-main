@@ -67,8 +67,8 @@
                     <ul class="plano-beneficios">
                         <li>Prioridade em ações e experiências do clube</li>
                         <li>Convites para eventos exclusivos sugeridos</li>
-                        <li>Conteúdos especiais para membros Ouro</li>
-                        <li>Maior prioridade nas campanhas para torcedores</li>
+                        <li>Ingresso com até 50% de desconto e cupom todo mês</li>
+                        <li>Acesso a compra de camisa oficial com desconto e atencedencia</li>
                     </ul>
                     <p class="plano-resumo">Para quem quer apoiar com ainda mais intensidade e viver momentos especiais com o clube.</p>
                     <a class="btn-amarelo plano-escolher" href="{{ route('pagamento.show', ['plano' => 'Ouro']) }}">Assinar Ouro</a>

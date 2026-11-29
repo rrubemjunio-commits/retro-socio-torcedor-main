@@ -34,10 +34,6 @@ class CatalogSeeder extends Seeder
                 ['Refrigerante', 'Lata gelada para curtir cada lance.', 8.00, false],
                 ['Suco natural', 'Suco preparado na hora.', 10.00, false],
             ],
-            'Lanches' => [
-                ['Hambúrguer Retrô', 'Hambúrguer artesanal com queijo e molho da casa.', 28.00, true],
-                ['Hot dog da torcida', 'Pão macio, salsicha e acompanhamentos clássicos.', 22.00, false],
-            ],
             'Acompanhamentos' => [
                 ['Batata frita', 'Porção crocante para dividir com a torcida.', 16.00, true],
                 ['Mandioca frita', 'Porção dourada e temperada.', 18.00, false],
@@ -45,7 +41,6 @@ class CatalogSeeder extends Seeder
         ];
         $icones = [
             'Bebidas' => 'cup-straw',
-            'Lanches' => 'egg-fried',
             'Acompanhamentos' => 'basket2',
         ];
 

@@ -95,9 +95,36 @@
 
 .home-page{
     width:100%;
-    max-width:1320px;
+    max-width:1180px;
     margin:0 auto;
-    padding:8px 0 30px;
+    padding:8px clamp(8px,1.5vw,20px) 30px;
+}
+@container area-conteudo (max-width:1100px){
+    .home-story-grid,
+    .home-category-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:18px;
+    }
+    .home-founder-card{
+        grid-template-columns:minmax(0,1fr) minmax(240px,.55fr);
+    }
+    .home-page{
+        max-width:100%;
+    }
+}
+@container area-conteudo (max-width:680px){
+    .home-story-grid,
+    .home-category-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+    .home-founder-card{
+        grid-template-columns:1fr;
+    }
+    .home-founder-card>img{
+        height:260px;
+        min-height:0;
+    }
 }
 .home-hero{
     position:relative;
@@ -251,9 +278,7 @@
     margin-top:28px;
 }
 .home-story-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:14px;
+    margin:0;
 }
 .home-story-card{
     overflow:hidden;
@@ -304,6 +329,64 @@
 .home-story-copy a:hover{
     color:#fff;
 }
+.home-founder-card{
+    display:flex;
+    overflow:hidden;
+    min-height:330px;
+    margin-top:14px;
+    color:#fff;
+    background:linear-gradient(145deg,rgba(19,52,103,.96),rgba(7,24,59,.98));
+    border:1px solid #d5aa5266;
+    border-radius:14px;
+    box-shadow:0 10px 24px #02091855;
+}
+.home-founder-copy{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:clamp(24px,4vw,42px);
+}
+.home-founder-copy>span{
+    color:#ffd36b;
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.4px;
+}
+.home-founder-copy h3{
+    max-width:700px;
+    margin:8px 0 12px;
+    color:#fff;
+    font-size:clamp(22px,3vw,32px);
+    font-weight:850;
+}
+.home-founder-copy p{
+    max-width:760px;
+    margin:0 0 10px;
+    color:#c3cee0;
+    font-size:14px;
+    line-height:1.7;
+}
+.home-founder-copy a{
+    display:inline-flex;
+    align-items:center;
+    align-self:flex-start;
+    gap:8px;
+    margin-top:8px;
+    color:#ffd36b;
+    font-size:12px;
+    font-weight:800;
+    text-decoration:none;
+}
+.home-founder-copy a:hover{
+    color:#fff;
+}
+.home-founder-card>img{
+    width:100%;
+    height:100%;
+    min-height:330px;
+    object-fit:cover;
+    object-position:center;
+}
 .home-categories{
     margin-top:28px;
     padding:clamp(20px,3vw,30px);
@@ -345,12 +428,11 @@
     color:#fff;
 }
 .home-category-grid{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:12px;
+    margin:0;
 }
 .home-category{
     display:flex;
+    width:100%;
     min-width:0;
     min-height:78px;
     align-items:center;
@@ -403,9 +485,25 @@
     outline:3px solid #fff;
     outline-offset:3px;
 }
+@media(max-width:1100px){
+    .home-story-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:24px;
+    }
+    .home-category-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:16px;
+    }
+    .home-founder-card{
+        grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);
+    }
+}
 @media(max-width:900px){
     .home-story-grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .home-founder-card{
+        grid-template-columns:minmax(0,1fr) minmax(240px,.55fr);
     }
     .home-category-grid{
         grid-template-columns:repeat(2,minmax(0,1fr));
@@ -414,6 +512,14 @@
 @media(max-width:760px){
     .home-page{
         padding-top:2px;
+    }
+    .home-founder-card{
+        grid-template-columns:1fr;
+    }
+    .home-founder-card>img{
+        height:260px;
+        min-height:0;
+        object-position:center 35%;
     }
     .home-hero{
         min-height:0;
@@ -536,6 +642,10 @@ body{background:#071735;color:#f5f7fc}
 .menu{background:rgba(5,19,51,.88);border-right:1px solid #e0ad3b55}
 .menu a:hover{color:#ffc13d;background:#ffffff12}
 .conteudo{background:transparent;color:#f5f7fc}
+.conteudo{
+    container-name:area-conteudo;
+    container-type:inline-size;
+}
 footer{background:#061633;color:#dce8ff;border-top:1px solid #e0ad3b66}
 .etiqueta{color:#f4bd48}
 .formulario,.painel-lista,.blocos article,.visao-geral{color:#f5f7fc;background:rgba(7,24,59,.88);border:1px solid #d5aa5266;box-shadow:0 12px 32px #02091866}

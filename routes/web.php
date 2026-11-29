@@ -8,22 +8,13 @@ use App\Http\Controllers\ProdutoController;
 use App\Http\Controllers\SocioController;
 use App\Http\Middleware\RedirectGuestsToRegistration;
 use App\Models\Categoria;
-use App\Models\Produto;
-use App\Models\Socio;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $categorias = Categoria::orderBy('nome')->get();
-    $categoriasVaziasVisibilidade = $categorias->isEmpty() ? '' : 'd-none';
-    $beneficiosDisponiveis = Produto::where('disponivel', true)->count();
-    $sociosCadastrados = Socio::whereNotNull('plano')->count();
-
-    return view('home', compact(
-        'categorias',
-        'categoriasVaziasVisibilidade',
-        'beneficiosDisponiveis',
-        'sociosCadastrados'
-    ));
+    $categorias = Categoria::where('nome', '!=', 'Lanches')
+        ->orderBy('nome')
+        ->get();
+    return view('home', compact('categorias'));
 })->name('home');
 
 Route::view('/jogos', 'jogos.index')->name('jogos.index');
