@@ -42,6 +42,6 @@ class CategoriaController extends Controller
 
         Categoria::create($dados);
 
-        return redirect()->route('categorias.index')->with('sucesso', 'Categoria cadastrada com sucesso!');
+        return redirect()->route('produtos.index')->with('sucesso', 'Categoria cadastrada com sucesso!');
     }
 }

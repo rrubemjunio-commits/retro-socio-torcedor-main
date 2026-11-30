@@ -14,7 +14,7 @@
         <a class="catalogo-aba {{ $classeAbaConsumo }}"
            href="{{ route('produtos.index', ['aba' => 'consumo']) }}"
            aria-current="{{ $ariaAbaConsumo }}">
-            <i class="bi bi-cup-straw" aria-hidden="true"></i> Pra comer
+            <i class="bi bi-bag-heart" aria-hidden="true"></i> Produtos e benefÃ­cios
         </a>
         <a class="catalogo-aba {{ $classeAbaCupons }}"
            href="{{ route('produtos.index', ['aba' => 'cupons']) }}"

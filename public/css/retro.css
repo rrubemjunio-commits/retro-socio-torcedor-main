@@ -330,10 +330,11 @@
     color:#fff;
 }
 .home-founder-card{
-    display:flex;
+    display:grid;
+    grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);
     overflow:hidden;
-    min-height:330px;
-    margin-top:14px;
+    min-height:300px;
+    margin:14px 12px 0;
     color:#fff;
     background:linear-gradient(145deg,rgba(19,52,103,.96),rgba(7,24,59,.98));
     border:1px solid #d5aa5266;
@@ -383,7 +384,7 @@
 .home-founder-card>img{
     width:100%;
     height:100%;
-    min-height:330px;
+    min-height:0;
     object-fit:cover;
     object-position:center;
 }
@@ -515,6 +516,8 @@
     }
     .home-founder-card{
         grid-template-columns:1fr;
+        margin-right:8px;
+        margin-left:8px;
     }
     .home-founder-card>img{
         height:260px;

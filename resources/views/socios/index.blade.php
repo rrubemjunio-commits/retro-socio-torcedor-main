@@ -9,8 +9,8 @@
     <section class="dashboard-metricas" aria-label="Resumo geral">
         <article><i class="bi bi-person-circle"></i><div><strong>{{ $metricas['usuarios'] }}</strong><span>Usuários cadastrados</span></div></article>
         <article><i class="bi bi-award-fill"></i><div><strong>{{ $metricas['socios'] }}</strong><span>Assinaturas ativas</span></div></article>
-        <article><i class="bi bi-shield-fill-check"></i><div><strong>{{ $metricas['ouro'] }}</strong><span>Plano Ouro</span></div></article>
         <article><i class="bi bi-grid-fill"></i><div><strong>{{ $metricas['categorias'] }}</strong><span>Categorias</span></div></article>
+        <article><i class="bi bi-ticket-perforated-fill"></i><div><strong>{{ $metricas['ingressos'] }}</strong><span>Ingressos vendidos</span></div></article>
     </section>
 
     <div class="dashboard-colunas">
@@ -119,13 +119,17 @@
     <section class="dashboard-categorias" aria-labelledby="titulo-categorias">
         <div class="dashboard-secao-titulo">
             <div><span>CATÁLOGO DO CLUBE</span><h2 id="titulo-categorias">Categorias disponíveis</h2></div>
-            <a class="btn-secundario" href="{{ route('categorias.create') }}">NOVA CATEGORIA</a>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn-secundario" href="{{ route('categorias.create') }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> NOVA CATEGORIA</a>
+                <a class="btn-amarelo" href="{{ route('produtos.create') }}"><i class="bi bi-bag-plus" aria-hidden="true"></i> ADICIONAR PRODUTO</a>
+            </div>
         </div>
         <div class="dashboard-categoria-grade">
             @foreach($categorias as $categoria)
                 <article>
                     <i class="bi bi-{{ $categoria->iconeBootstrap() }}" aria-hidden="true"></i>
                     <div><strong>{{ $categoria->nome }}</strong><span>{{ $categoria->produtos_count }} {{ $categoria->produtos_count === 1 ? 'item' : 'itens' }}</span></div>
+                    <a class="btn-secundario" href="{{ route('produtos.create', ['categoria_id' => $categoria->id]) }}" aria-label="Adicionar produto em {{ $categoria->nome }}">ADICIONAR</a>
                 </article>
             @endforeach
         </div>

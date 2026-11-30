@@ -57,14 +57,14 @@
             </article>
         </div>
 
-        <article class="row g-0 home-founder-card">
-            <div class="col-12 col-md-8 home-founder-copy">
+        <article class="home-founder-card">
+            <div class="home-founder-copy">
                 <span>O FUNDADOR</span>
                 <h3>Laércio Guerra e a criação do Retrô Futebol Clube</h3>
                 <p>Laércio Guerra foi um dos idealizadores do Retrô Futebol Clube. Sua visão foi criar uma instituição organizada, profissional e conectada à torcida pernambucana, capaz de representar a paixão pelo futebol em campo e fortalecer o vínculo entre o clube e sua comunidade.</p>
                 <p>A iniciativa ajudou a dar forma ao projeto azul e amarelo que transforma dedicação, trabalho e união em uma nova história do futebol pernambucano. Desde então, o nome Retrô passou a representar identidade, ambição e pertencimento para milhares de torcedores.</p>
             </div>
-            <img class="col-12 col-md-4" src="{{ asset('images/laercio2.jpg') }}" alt="Laércio Guerra, fundador do Retrô Futebol Clube" loading="lazy">
+            <img src="{{ asset('images/laercio2.jpg') }}" alt="Laércio Guerra, fundador do Retrô Futebol Clube" loading="lazy">
         </article>
     </section>
 

@@ -114,15 +114,24 @@ class ProdutoController extends Controller
         ));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $categorias = Categoria::orderBy('nome')->get();
+        $categoriaPreSelecionada = $request->integer('categoria_id');
         $categorias->each(function (Categoria $categoria): void {
             $categoria->setAttribute(
                 'selectedAttribute',
                 old('categoria_id') == $categoria->id ? 'selected' : ''
             );
         });
+        if (!$request->old('categoria_id') && $categoriaPreSelecionada) {
+            $categorias->each(function (Categoria $categoria) use ($categoriaPreSelecionada): void {
+                $categoria->setAttribute(
+                    'selectedAttribute',
+                    $categoriaPreSelecionada === $categoria->id ? 'selected' : ''
+                );
+            });
+        }
         $destaqueCheckedAttribute = old('destaque', true) ? 'checked' : '';
         $disponivelCheckedAttribute = old('disponivel', true) ? 'checked' : '';
 
@@ -154,6 +163,8 @@ class ProdutoController extends Controller
 
         Produto::create($dados);
 
-        return redirect()->route('produtos.index')->with('sucesso', 'Produto ou benefício cadastrado com sucesso!');
+        return redirect()->route('produtos.index', array_filter([
+            'categoria' => $dados['categoria_id'] ?? null,
+        ]))->with('sucesso', 'Produto ou benefício cadastrado com sucesso!');
     }
 }

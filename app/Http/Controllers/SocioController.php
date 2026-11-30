@@ -78,6 +78,7 @@ class SocioController extends Controller
             'prata' => $socios->where('plano', 'Prata')->count(),
             'ouro' => $socios->where('plano', 'Ouro')->count(),
             'categorias' => $categorias->count(),
+            'ingressos' => $ingressos->sum('quantidade'),
         ];
 
         return view('socios.index', compact(
