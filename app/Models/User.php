@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -52,12 +53,18 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'ativo' => 'boolean',
+            'data_nascimento' => 'date',
         ];
     }
 
     public function empresa() : BelongsTo
     {
         return $this->belongsTo(Empresa::class);
+    }
+
+    public function reservasIngressos(): HasMany
+    {
+        return $this->hasMany(ReservaIngresso::class)->latest('data_jogo');
     }
 
     public function isAtivo(): bool

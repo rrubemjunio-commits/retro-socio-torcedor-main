@@ -1121,3 +1121,40 @@ footer{background:#061633;color:#dce8ff;border-top:1px solid #e0ad3b66}
     letter-spacing:.5px;
     vertical-align:middle;
 }
+
+/* Menu da conta: abre no hover, foco pelo teclado e clique/toque. */
+.links-topo{align-items:center}
+.conta-menu{position:relative}
+.conta-gatilho{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;color:#20105e;background:#ffffff40;border:1px solid #20105e30;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}
+.conta-gatilho:hover,.conta-gatilho:focus-visible{background:#ffffff80}
+.conta-gatilho:focus-visible{outline:3px solid #08449f;outline-offset:2px}
+.conta-gatilho::after{margin-left:2px}
+.conta-dropdown{min-width:190px;padding:6px;border:1px solid #e3e8f0;border-radius:9px;box-shadow:0 10px 25px #14213d24}
+.conta-dropdown .dropdown-item{display:flex;align-items:center;gap:9px;padding:10px 12px;color:#18243a;border-radius:6px;font-weight:600}
+.conta-dropdown .dropdown-item:hover,.conta-dropdown .dropdown-item:focus{color:#08449f;background:#eef3fb}
+.conta-dropdown form{display:block}
+.conta-dropdown .conta-sair{width:100%;border:0;background:transparent;text-align:left}
+@media (hover:hover) and (min-width:761px){.conta-menu:hover>.conta-dropdown,.conta-menu:focus-within>.conta-dropdown{display:block}}
+@media(max-width:760px){.conta-gatilho{gap:5px;padding:5px 8px}.conta-gatilho .usuario-logado{display:none}}
+
+.conta-pagina{width:100%;max-width:1080px;margin:0 auto;padding:8px 0 32px}
+.conta-cabecalho{margin:0 0 22px}
+.conta-cabecalho h1{margin:8px 0;font-size:32px;font-weight:800}
+.conta-cabecalho p{margin:0;color:#647087}
+.conta-card{margin:18px 0;padding:clamp(18px,3vw,28px);background:#fff;border:1px solid #e5eaf2;border-radius:12px;box-shadow:0 6px 22px #14213d0b}
+.conta-secao-titulo{display:flex;align-items:center;gap:10px;margin-bottom:20px;color:#08449f}
+.conta-secao-titulo>i{font-size:22px}
+.conta-secao-titulo h2{margin:0;color:#18243a;font-size:20px;font-weight:800}
+.conta-contador{margin-left:auto;padding:6px 10px;color:#17376b;background:#eef3fb;border-radius:20px;font-size:12px;font-weight:700}
+.conta-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0}
+.conta-dados>div{padding:13px 0;border-top:1px solid #edf0f5}
+.conta-dados dt{margin-bottom:4px;color:#647087;font-size:12px;font-weight:700}
+.conta-dados dd{margin:0;color:#18243a;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.conta-tabela{margin:0;white-space:nowrap}
+.conta-tabela thead th{color:#17376b;background:#f4f6fa;font-size:12px}
+.conta-vazio{display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 12px;color:#647087;text-align:center;background:#f8f9fc;border-radius:10px}
+.conta-vazio>i{color:#08449f;font-size:32px}
+.conta-vazio p{margin:0}
+.conta-vazio .btn-amarelo{padding:10px 16px}
+.conta-nota{margin:12px 0 0;color:#647087;font-size:12px}
+@media(max-width:600px){.conta-cabecalho h1{font-size:27px}.conta-dados{grid-template-columns:1fr}.conta-secao-titulo{flex-wrap:wrap}.conta-contador{margin-left:auto}}

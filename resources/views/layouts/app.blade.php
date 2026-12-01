@@ -25,20 +25,26 @@
             <a href="{{ route('login') }}">Login</a>
         @endguest
         @auth
-            <span class="usuario-logado">
-                {{ auth()->user()->name }}
-                @if(auth()->user()->plano)
-                    <span class="selo-vip" title="Sócio VIP"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> VIP</span>
-                @endif
-            </span>
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <button class="link-topo-botao" type="submit">Sair</button>
-            </form>
-        @endauth
-        @auth
             <a href="{{ route('socios.index') }}">Painel de controle</a>
             <a href="{{ route('produtos.index') }}">Produtos e benefícios</a>
+        @endauth
+        @auth
+            <div class="dropdown conta-menu">
+                <button class="conta-gatilho dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Abrir menu da conta de {{ auth()->user()->name }}">
+                    <i class="bi bi-person-circle" aria-hidden="true"></i>
+                    <span class="usuario-logado">{{ auth()->user()->name }}</span>
+                    @if(auth()->user()->plano)
+                        <span class="selo-vip" title="Sócio VIP"><i class="bi bi-patch-check-fill" aria-hidden="true"></i> VIP</span>
+                    @endif
+                </button>
+                <div class="dropdown-menu dropdown-menu-end conta-dropdown">
+                    <a class="dropdown-item" href="{{ route('conta.show') }}"><i class="bi bi-person-vcard" aria-hidden="true"></i> Minha conta</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="dropdown-item conta-sair" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair</button>
+                    </form>
+                </div>
+            </div>
         @endauth
     </div>
 </nav>

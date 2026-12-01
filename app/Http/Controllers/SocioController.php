@@ -11,6 +11,13 @@ use Illuminate\Support\Facades\Auth;
 
 class SocioController extends Controller
 {
+    public function minhaConta(Request $request)
+    {
+        $usuario = $request->user()->load('reservasIngressos');
+
+        return view('socios.minha-conta', compact('usuario'));
+    }
+
     public function create()
     {
         return view('socios.create');

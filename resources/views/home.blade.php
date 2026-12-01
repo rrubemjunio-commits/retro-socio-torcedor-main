@@ -61,37 +61,13 @@
             <div class="home-founder-copy">
                 <span>O FUNDADOR</span>
                 <h3>Laércio Guerra e a criação do Retrô Futebol Clube</h3>
-                <p>Laércio Guerra foi um dos idealizadores do Retrô Futebol Clube. Sua visão foi criar uma instituição organizada, profissional e conectada à torcida pernambucana, capaz de representar a paixão pelo futebol em campo e fortalecer o vínculo entre o clube e sua comunidade.</p>
-                <p>A iniciativa ajudou a dar forma ao projeto azul e amarelo que transforma dedicação, trabalho e união em uma nova história do futebol pernambucano. Desde então, o nome Retrô passou a representar identidade, ambição e pertencimento para milhares de torcedores.</p>
+                <p>Fundado em 15 de fevereiro de 2016, em Camaragibe, o Retrô Futebol Clube do Brasil nasceu do sonho de Laércio Guerra de aproximar crianças e adolescentes de baixa renda do esporte. Desde o início, o futebol foi pensado como ferramenta de desenvolvimento social, físico e psicológico, além de caminho para formar atletas e cidadãos.</p>
+                <p>O projeto começou com foco na formação de jovens e na construção de uma estrutura capaz de apoiar o desenvolvimento dentro e fora de campo. Com o trabalho nas categorias de base, o Retrô passou a participar das competições oficiais do futebol pernambucano e, em 2019, iniciou sua trajetória profissional.</p>
+                <p>Com sede em Camaragibe, na Região Metropolitana do Recife, o clube cresceu mantendo a ligação com Pernambuco e a proposta de unir formação, organização e competitividade. A história construída desde 2016 reflete a visão de Laércio Guerra: fazer do futebol uma oportunidade de desenvolvimento e representar o estado em novos desafios.</p>
             </div>
             <img src="{{ asset('images/laercio2.jpg') }}" alt="Laércio Guerra, fundador do Retrô Futebol Clube" loading="lazy">
         </article>
     </section>
 
-    <section class="home-categories" aria-labelledby="titulo-categorias">
-        <div class="home-section-heading">
-            <div>
-                <span class="home-section-kicker">MAIS PRÓXIMOS DO RETRÔ</span>
-                <h2 id="titulo-categorias">Um clube mais perto da sua torcida</h2>
-                <p>Este espaço nasceu para aproximar os torcedores do Retrô, facilitar o acesso às informações e fortalecer o vínculo com o clube. Aqui, a torcida encontra benefícios exclusivos, acompanha novidades e participa de experiências que ajudam a viver a paixão pelo Retrô todos os dias.</p>
-            </div>
-        </div>
-
-        <div class="row g-3 home-category-grid">
-            @forelse($categorias as $categoria)
-                <div class="col-12 col-sm-6 col-lg-4">
-                <a class="home-category h-100" href="{{ route('produtos.index', ['categoria' => $categoria->id]) }}">
-                    <span class="home-category-icon" aria-hidden="true"><i class="bi bi-{{ $categoria->iconeBootstrap() }}"></i></span>
-                    <span class="home-category-name">{{ $categoria->nome }}</span>
-                    <i class="bi bi-arrow-up-right home-category-arrow" aria-hidden="true"></i>
-                </a>
-                </div>
-            @empty
-                <div class="col-12">
-                    <p class="home-category-empty">Novas categorias e benefícios estarão disponíveis em breve.</p>
-                </div>
-            @endforelse
-        </div>
-    </section>
 </div>
 @endsection

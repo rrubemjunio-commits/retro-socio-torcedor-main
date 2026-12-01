@@ -45,6 +45,7 @@ Route::post('/pagamento/{plano}/confirmar', [PagamentoController::class, 'confir
     ->name('pagamento.confirmar');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/minha-conta', [SocioController::class, 'minhaConta'])->name('conta.show');
     Route::get('/socios', [SocioController::class, 'index'])->name('socios.index');
 
     // Catálogo de produtos e benefícios para a torcida.
