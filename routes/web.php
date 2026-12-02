@@ -10,10 +10,12 @@ use App\Http\Middleware\RedirectGuestsToRegistration;
 use App\Models\Categoria;
 use Illuminate\Support\Facades\Route;
 
+// Páginas públicas do site.
 Route::get('/', function () {
     $categorias = Categoria::where('nome', '!=', 'Lanches')
         ->orderBy('nome')
         ->get();
+
     return view('home', compact('categorias'));
 })->name('home');
 
@@ -23,17 +25,7 @@ Route::post('/ingressos', [IngressoController::class, 'store'])
     ->middleware(RedirectGuestsToRegistration::class)
     ->name('ingressos.store');
 
-Route::middleware('guest')->group(function () {
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])
-        ->middleware('throttle:5,1')
-        ->name('login.store');
-});
-Route::post('/logout', [LoginController::class, 'destroy'])
-    ->middleware('auth')
-    ->name('logout');
-
-// Cadastro e consulta dos sócios-torcedores.
+// Cadastro de sócios e confirmação da assinatura.
 Route::get('/cadastro', [SocioController::class, 'create'])->name('socios.create');
 Route::get('/cadastro/novo', [SocioController::class, 'form'])->name('socios.form');
 Route::post('/cadastro', [SocioController::class, 'store'])->name('socios.store');
@@ -44,6 +36,15 @@ Route::post('/pagamento/{plano}/confirmar', [PagamentoController::class, 'confir
     ->middleware(RedirectGuestsToRegistration::class)
     ->name('pagamento.confirmar');
 
+// Login disponível somente para visitantes.
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('login.store');
+});
+
+// Área autenticada: conta, sócios, produtos e categorias.
 Route::middleware('auth')->group(function () {
     Route::get('/minha-conta', [SocioController::class, 'minhaConta'])->name('conta.show');
     Route::get('/socios', [SocioController::class, 'index'])->name('socios.index');
@@ -58,3 +59,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/categorias/cadastro', [CategoriaController::class, 'create'])->name('categorias.create');
     Route::post('/categorias', [CategoriaController::class, 'store'])->name('categorias.store');
 });
+
+// Encerramento de sessão exige autenticação.
+Route::post('/logout', [LoginController::class, 'destroy'])
+    ->middleware('auth')
+    ->name('logout');
