@@ -8,9 +8,21 @@
             <h1 id="titulo-home">O Retrô é feito<br><strong>por quem vive essa paixão.</strong></h1>
             <p>Da arquibancada ao campo, cada pessoa faz parte da história do clube. Venha viver o Retrô de perto e fortalecer essa família.</p>
             <div class="home-hero-actions">
-                <a class="home-button-primary" href="{{ route('socios.create') }}">
-                    Faça parte da torcida <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                </a>
+                @auth
+                    @if(auth()->user()->plano)
+                        <a class="home-button-primary" href="{{ route('conta.show') }}">
+                            Minha assinatura <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    @else
+                        <a class="home-button-primary" href="{{ route('socios.create') }}">
+                            <span class="visually-hidden">Quero ser sócio. </span>Faça parte da torcida <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                        </a>
+                    @endif
+                @else
+                    <a class="home-button-primary" href="{{ route('socios.create') }}">
+                        <span class="visually-hidden">Quero ser sócio. </span>Faça parte da torcida <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                @endauth
                 <a class="home-button-secondary" href="{{ route('produtos.index') }}">Ver benefícios</a>
             </div>
         </div>

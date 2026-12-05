@@ -18,7 +18,7 @@
     </a>
 </header>
 <nav class="barra">
-    <button class="hamburguer" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-expanded="false" aria-controls="menu-principal" aria-label="Mostrar ou ocultar menu principal"><i class="bi bi-list" aria-hidden="true"></i></button>
+    <button class="hamburguer" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir ou fechar menu principal"><i class="bi bi-list" aria-hidden="true"></i></button>
     <div class="links-topo">
         @guest
             <a href="{{ route('socios.form') }}">Cadastro</a>
@@ -52,7 +52,15 @@
     <aside class="menu collapse collapse-horizontal" id="menu-principal">
         <a href="{{ route('home') }}"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i> Painel Principal</a>
         <a href="{{ route('ingressos.index') }}"><i class="bi bi-ticket-perforated" aria-hidden="true"></i> Ingressos</a>
-        <a href="{{ route('socios.create') }}"><i class="bi bi-person-plus-fill" aria-hidden="true"></i> Quero ser sócio</a>
+        @auth
+            @if(auth()->user()->plano)
+                <a href="{{ route('conta.show') }}"><i class="bi bi-card-checklist" aria-hidden="true"></i> Minha assinatura</a>
+            @else
+                <a href="{{ route('socios.create') }}"><i class="bi bi-person-plus-fill" aria-hidden="true"></i> Quero ser sócio</a>
+            @endif
+        @else
+            <a href="{{ route('socios.create') }}"><i class="bi bi-person-plus-fill" aria-hidden="true"></i> Quero ser sócio</a>
+        @endauth
         @auth
             <a href="{{ route('socios.index') }}"><i class="bi bi-speedometer2" aria-hidden="true"></i> Painel de controle</a>
             <a href="{{ route('produtos.index') }}"><i class="bi bi-trophy-fill" aria-hidden="true"></i> Produtos e benefícios</a>
@@ -63,7 +71,27 @@
         @yield('conteudo')
     </main>
 </div>
-<footer>Retrô FC • Juntos somos mais fortes</footer>
+<footer class="footer-retro mt-auto">
+    <div class="container py-3">
+        <div class="row g-4 align-items-start">
+            <div class="col-12 col-md-4">
+                <strong class="footer-retro-titulo">Retrô FC</strong>
+                <p class="mb-0">Juntos somos mais fortes.</p>
+            </div>
+            <div class="col-12 col-md-4">
+                <strong class="footer-retro-titulo"><i class="bi bi-geo-alt-fill me-2" aria-hidden="true"></i>Localização</strong>
+                <address class="mb-0">Camaragibe - Pernambuco, Brasil</address>
+            </div>
+            <div class="col-12 col-md-4">
+                <strong class="footer-retro-titulo"><i class="bi bi-envelope-fill me-2" aria-hidden="true"></i>Contato</strong>
+                <a href="mailto:contato@retrofc.com.br">contato@retrofc.com.br</a>
+            </div>
+        </div>
+        <div class="footer-retro-copy mt-4 pt-3">
+            &copy; {{ date('Y') }} Retrô FC. Todos os direitos reservados.
+        </div>
+    </div>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 @livewireScripts
 </body>

@@ -1124,7 +1124,203 @@ footer{background:#061633;color:#dce8ff;border-top:1px solid #e0ad3b66}
 
 /* Menu da conta: abre no hover, foco pelo teclado e clique/toque. */
 .links-topo{align-items:center}
+.navbar-retro{
+    min-height:66px;
+    background:#f5a623;
+    box-shadow:0 2px 8px #02091855;
+}
+.navbar-retro .navbar-toggler{
+    color:#20105e;
+    border:1px solid #20105e55;
+}
+.navbar-retro .navbar-brand,
+.navbar-retro .navbar-brand span{
+    color:#20105e;
+}
+.navbar-retro-conteudo{
+    justify-content:flex-start;
+    gap:12px;
+}
+.navbar-retro-marca{
+    margin:0;
+}
+.navbar-retro-marca .marca-socio{
+    display:block;
+    margin-top:-2px;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2px;
+}
+.menu-retro{
+    color:#20105e;
+    background:#fff;
+    border-right:5px solid #f5a623;
+}
+.menu-retro-cabecalho{
+    color:#fff;
+    background:#08449f;
+    border-bottom:4px solid #f5a623;
+}
+.menu-retro-cabecalho .btn-close{
+    filter:invert(1);
+}
+.menu-retro .offcanvas-body{
+    background:
+        linear-gradient(180deg,#fff 0%,#fff 82%,#fff8df 100%);
+}
+.menu-retro .nav-link{
+    color:#20105e;
+    border-left:3px solid transparent;
+}
+.menu-retro .nav-link:hover,
+.menu-retro .nav-link:focus{
+    color:#08449f;
+    background:#fff1c2;
+    border-left-color:#f5a623;
+}
+.menu-retro hr{
+    border-color:#08449f30;
+}
+.footer-retro{
+    color:#20105e;
+    background:#f5a623;
+    border-top:1px solid #20105e30;
+    font-size:14px;
+}
+.footer-retro-titulo{
+    display:block;
+    margin-bottom:7px;
+    font-size:16px;
+}
+.footer-retro a,
+.footer-retro address{
+    color:#20105e;
+}
+.footer-retro a{
+    text-decoration:none;
+}
+.footer-retro a:hover{
+    text-decoration:underline;
+}
+.footer-retro-copy{
+    text-align:center;
+    border-top:1px solid #20105e30;
+    font-size:12px;
+}
+@media(min-width:761px){
+    .footer-retro .container{
+        max-width:1180px;
+        padding-top:14px!important;
+        padding-bottom:10px!important;
+    }
+    .footer-retro .row{
+        --bs-gutter-y:12px;
+    }
+    .footer-retro-copy{
+        margin-top:12px!important;
+        padding-top:8px!important;
+    }
+    .home-hero{
+        min-height:360px;
+    }
+    .home-story-card>img{
+        height:170px;
+    }
+    .home-story-copy{
+        padding:15px 17px;
+    }
+    .home-story-copy p{
+        min-height:64px;
+        line-height:1.55;
+    }
+    .home-founder-card{
+        min-height:280px;
+    }
+    .home-founder-copy{
+        padding:26px 34px;
+    }
+    .home-founder-copy p{
+        margin-bottom:7px;
+        line-height:1.55;
+    }
+}
 .conta-menu{position:relative}
+.menu.collapse:not(.show){
+    display:none;
+}
+@media(max-width:760px){
+    .barra{
+        min-height:52px;
+        align-items:center;
+        padding:4px 10px;
+    }
+    .hamburguer{
+        width:44px;
+        height:44px;
+        display:grid;
+        place-items:center;
+        flex-shrink:0;
+        padding:0;
+        border:1px solid #08152f30;
+        border-radius:8px;
+        font-size:25px;
+        line-height:1;
+    }
+    .hamburguer i{
+        display:block;
+        line-height:1;
+    }
+    .barra .links-topo{
+        min-width:0;
+        flex:1;
+        justify-content:flex-end;
+        gap:10px;
+        padding-left:8px;
+        text-align:right;
+    }
+    .barra .links-topo a,
+    .barra .usuario-logado,
+    .barra .link-topo-botao{
+        white-space:nowrap;
+    }
+    .estrutura{
+        display:flex;
+        flex-direction:column;
+    }
+    .menu.collapse-horizontal.show{
+        width:100%;
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:0;
+        padding:6px 10px;
+    }
+    .menu.collapse-horizontal.show a{
+        min-width:0;
+        display:flex;
+        align-items:center;
+        min-height:44px;
+        padding:8px 6px;
+        font-size:12px;
+        white-space:nowrap;
+        border-bottom:1px solid #ffffff16;
+    }
+    .menu.collapse-horizontal.show a i{
+        flex-shrink:0;
+        width:22px;
+        margin-right:5px;
+    }
+    .conteudo{
+        width:100%;
+        min-width:0;
+        padding:12px;
+    }
+    .home-page{
+        padding:2px 4px 20px;
+    }
+    .home-hero{
+        border-radius:12px;
+    }
+}
 .conta-gatilho{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;color:#20105e;background:#ffffff40;border:1px solid #20105e30;border-radius:7px;font:inherit;font-weight:700;cursor:pointer}
 .conta-gatilho:hover,.conta-gatilho:focus-visible{background:#ffffff80}
 .conta-gatilho:focus-visible{outline:3px solid #08449f;outline-offset:2px}

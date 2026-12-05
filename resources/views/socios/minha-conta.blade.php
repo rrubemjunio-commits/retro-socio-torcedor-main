@@ -8,6 +8,29 @@
         <p>Seus dados cadastrais e o histórico dos seus ingressos.</p>
     </header>
 
+    @if($usuario->plano)
+        <section class="conta-card" aria-labelledby="conta-assinatura-titulo">
+            <div class="conta-secao-titulo"><i class="bi bi-card-checklist" aria-hidden="true"></i><h2 id="conta-assinatura-titulo">Minha assinatura</h2></div>
+            <dl class="conta-dados">
+                <div><dt>Plano</dt><dd>{{ $usuario->plano }}</dd></div>
+                <div>
+                    <dt>Status</dt>
+                    <dd>
+                        @if(!$usuario->assinatura_valida_ate)
+                            Validade não registrada
+                        @elseif($usuario->assinatura_valida_ate->isFuture())
+                            Ativa
+                        @else
+                            Expirada
+                        @endif
+                    </dd>
+                </div>
+                <div><dt>Início</dt><dd>{{ $usuario->assinatura_iniciada_em?->format('d/m/Y') ?? 'Não registrado' }}</dd></div>
+                <div><dt>Válida até</dt><dd>{{ $usuario->assinatura_valida_ate?->format('d/m/Y') ?? 'Não registrada' }}</dd></div>
+            </dl>
+        </section>
+    @endif
+
     <section class="conta-card" aria-labelledby="conta-dados-titulo">
         <div class="conta-secao-titulo"><i class="bi bi-person-vcard" aria-hidden="true"></i><h2 id="conta-dados-titulo">Dados pessoais</h2></div>
         <dl class="conta-dados">

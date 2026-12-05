@@ -36,9 +36,15 @@ class PagamentoController extends Controller
         ]);
 
         $usuario = $request->user();
+        $inicioAssinatura = now();
+        $validadeAssinatura = $inicioAssinatura->copy()->addMonthNoOverflow();
 
-        DB::transaction(function () use ($usuario, $plano): void {
-            $usuario->update(['plano' => $plano]);
+        DB::transaction(function () use ($usuario, $plano, $inicioAssinatura, $validadeAssinatura): void {
+            $usuario->update([
+                'plano' => $plano,
+                'assinatura_iniciada_em' => $inicioAssinatura,
+                'assinatura_valida_ate' => $validadeAssinatura,
+            ]);
 
             Socio::updateOrCreate(
                 ['cpf' => $usuario->cpf],

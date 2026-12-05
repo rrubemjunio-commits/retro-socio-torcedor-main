@@ -27,6 +27,8 @@ class User extends Authenticatable
         'telefone',
         'data_nascimento',
         'plano',
+        'assinatura_iniciada_em',
+        'assinatura_valida_ate',
         'empresa_id',
         'papel',
         'ativo'
@@ -54,6 +56,8 @@ class User extends Authenticatable
             'password' => 'hashed',
             'ativo' => 'boolean',
             'data_nascimento' => 'date',
+            'assinatura_iniciada_em' => 'datetime',
+            'assinatura_valida_ate' => 'datetime',
         ];
     }
 
